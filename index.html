@@ -24,8 +24,8 @@
       position: relative;
       width: 800px;
       height: 600px;
-      max-width: calc(100vw - 160px);
-      margin: 0 80px;
+      max-width: calc(100vw - 200px);
+      margin: 0 100px;
     }
 
     .map {
@@ -54,7 +54,7 @@
     .axes .h-line { position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed #ccc; }
     .axes .v-line { position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px dashed #ccc; }
 
-    /* Axis labels - positioned outside the map, centered on each edge */
+    /* Axis labels centered on each edge */
     .axis-label {
       position: absolute;
       font-size: 12px;
@@ -62,30 +62,10 @@
       color: #777;
       white-space: nowrap;
     }
-
-    .axis-label.top {
-      top: -28px;
-      left: 50%;
-      transform: translateX(-50%);
-    }
-
-    .axis-label.bottom {
-      bottom: -28px;
-      left: 50%;
-      transform: translateX(-50%);
-    }
-
-    .axis-label.left {
-      left: -16px;
-      top: 50%;
-      transform: translateX(-100%) translateY(-50%);
-    }
-
-    .axis-label.right {
-      right: -16px;
-      top: 50%;
-      transform: translateX(100%) translateY(-50%);
-    }
+    .axis-label.top    { top: -28px; left: 50%; transform: translateX(-50%); }
+    .axis-label.bottom { bottom: -28px; left: 50%; transform: translateX(-50%); }
+    .axis-label.left   { left: -16px; top: 50%; transform: translateX(-100%) translateY(-50%); }
+    .axis-label.right  { right: -16px; top: 50%; transform: translateX(100%) translateY(-50%); }
 
     /* Company logos */
     .company {
@@ -102,12 +82,13 @@
     }
 
     .company img {
-      width: 52px;
-      height: 52px;
+      max-width: 100px;
+      max-height: 52px;
       border-radius: 10px;
       background: white;
       border: 2px solid #e0e0e0;
       object-fit: contain;
+      padding: 6px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.1);
       display: block;
     }
@@ -133,11 +114,13 @@
 <body>
 
   <h1>AI Safety Market Map</h1>
-  <p class="subtitle">Click any logo to visit the company website</p>
+  <br>
+  <br>
+
 
   <div class="map-container">
     <span class="axis-label top">Governance, Compliance, Insurance</span>
-    <span class="axis-label bottom">Testing, Red-teaming, Security</span>
+    <span class="axis-label bottom">Testing, Red-Teaming, Security</span>
     <span class="axis-label left">Pre-Deployment</span>
     <span class="axis-label right">Post-Deployment</span>
 
@@ -150,43 +133,10 @@
     </div>
   </div>
 
+  <script src="companies.js"></script>
   <script>
-    // =====================================================
-    //  EDIT YOUR COMPANIES HERE
-    //
-    //  name: Company display name (shown on hover)
-    //  logo: Path to the image in the "logos" folder
-    //  url:  Company website URL (opened on click)
-    //  x:    0 = Pre-deployment (left)
-    //        100 = Post-deployment (right)
-    //  y:    0 = Testing, Red-teaming, Security (bottom)
-    //        100 = Governance, Compliance, Insurance (top)
-    // =====================================================
-    const companies = [
-      {
-        name: "Anthropic",
-        logo: "logos/anthropic.png",
-        url: "https://anthropic.com",
-        x: 35,
-        y: 40
-      },
-      {
-        name: "OpenAI",
-        logo: "logos/openai.png",
-        url: "https://openai.com",
-        x: 55,
-        y: 65
-      },
-      {
-        name: "Palantir",
-        logo: "logos/palantir.png",
-        url: "https://palantir.com",
-        x: 75,
-        y: 80
-      },
-    ];
-    // =====================================================
-
+    // Companies are loaded from companies.js
+    // To add/remove/move companies, edit companies.js
     const map = document.getElementById('map');
     companies.forEach(c => {
       const a = document.createElement('a');
@@ -194,8 +144,8 @@
       a.href = c.url;
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
-      a.style.left = c.x + '%';
-      a.style.top = (100 - c.y) + '%';
+      a.style.left = (c.x / 2 + 50) + '%';
+      a.style.top = (50 - c.y / 2) + '%';
 
       const fallback = `data:image/svg+xml,${encodeURIComponent(
         `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
