@@ -57,5 +57,12 @@ const companies = [
     "url": "https://www.raindrop.ai/",
     "x": 20,
     "y": -45
+  },
+  {
+    "name": "0labs",
+    "logo": "logos/0labs.png",
+    "url": "https://www.0labs.ai/",
+    "x": -70,
+    "y": -60
   }
 ];
