@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
+
   <!-- Open Graph / Social Media Preview Tags -->
   <meta property="og:title" content="AI Safety Market Map — From Red-Teaming to Governance">
   <meta property="og:description" content="Explore the AI safety ecosystem. An interactive market map of companies working across testing, red-teaming, security, governance, compliance, and insurance — from pre-deployment to post-deployment.">
@@ -16,7 +16,7 @@
   <meta name="twitter:title" content="AI Safety Market Map — From Red-Teaming to Governance">
   <meta name="twitter:description" content="Explore the AI safety ecosystem. An interactive market map of companies working across testing, red-teaming, security, governance, compliance, and insurance — from pre-deployment to post-deployment.">
   <meta name="twitter:image" content="https://izzimaria.github.io/ai-safety-market-map/preview.png">
-  
+
   <title>AI Safety Market Map</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -31,79 +31,109 @@
       min-height: 100vh;
     }
 
-    h1 { font-size: 28px; color: #1a1a1a; margin-bottom: 8px; }
-    .subtitle { color: #666; margin-bottom: 40px; font-size: 14px; }
+    h1 { font-size: 28px; color: #1a1a1a; margin-bottom: 40px; }
 
-    .map-container {
-      position: relative;
-      width: 800px;
-      height: 600px;
-      max-width: calc(100vw - 200px);
-      margin: 0 100px;
+    .map-wrapper {
+      display: flex;
+      flex-direction: column;
+      width: 860px;
+      max-width: calc(100vw - 40px);
     }
 
-    .map {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      background: white;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-    }
-
-    /* Grid */
-    .grid {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(to right, #f0f0f0 1px, transparent 1px),
-        linear-gradient(to bottom, #f0f0f0 1px, transparent 1px);
-      background-size: 10% 10%;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* Center axes */
-    .axes { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
-    .axes .h-line { position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed #ccc; }
-    .axes .v-line { position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px dashed #ccc; }
-
-    /* Axis labels centered on each edge */
-    .axis-label {
-      position: absolute;
+    /* X-axis labels */
+    .x-axis {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 0 8px 160px;
       font-size: 12px;
       font-weight: 600;
       color: #777;
-      white-space: nowrap;
     }
-    .axis-label.top    { top: -28px; left: 50%; transform: translateX(-50%); }
-    .axis-label.bottom { bottom: -28px; left: 50%; transform: translateX(-50%); }
-    .axis-label.left   { left: -16px; top: 50%; transform: translateX(-100%) translateY(-50%); }
-    .axis-label.right  { right: -16px; top: 50%; transform: translateX(100%) translateY(-50%); }
+
+    /* Main map */
+    .map {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      overflow: hidden;
+      background: white;
+    }
+
+    /* Swimlane */
+    .lane {
+      display: flex;
+      align-items: stretch;
+      border-bottom: 1px solid #e8e8e8;
+    }
+    .lane:last-child { border-bottom: none; }
+
+    /* Lane label */
+    .lane-label {
+      width: 160px;
+      min-width: 160px;
+      padding: 0 20px 0 24px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: white;
+      display: flex;
+      align-items: center;
+    }
+    .lane.insurance        .lane-label { background: #4a5fa8; }
+    .lane.monitoring       .lane-label { background: #2e7d32; }
+    .lane.red-teaming      .lane-label { background: #b71c1c; }
+    .lane.trust-and-safety .lane-label { background: #6a1b9a; }
+
+    /* Content area — logos positioned by x% */
+    .lane-content {
+      position: relative;
+      flex: 1;
+      height: 110px;
+      border-left: 1px solid #e8e8e8;
+    }
+
+    /* Faint vertical grid lines */
+    .lane-content::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(to right, #efefef 1px, transparent 1px);
+      background-size: 25% 100%;
+      pointer-events: none;
+    }
+
+    /* Subtle background tint per lane */
+    .lane.insurance        .lane-content { background: #f6f8ff; }
+    .lane.monitoring       .lane-content { background: #f5fff5; }
+    .lane.red-teaming      .lane-content { background: #fff5f5; }
+    .lane.trust-and-safety .lane-content { background: #fdf5ff; }
 
     /* Company logos */
     .company {
       position: absolute;
+      top: 50%;
       transform: translate(-50%, -50%);
       text-decoration: none;
-      z-index: 2;
       cursor: pointer;
       transition: transform 0.15s ease;
+      z-index: 2;
     }
     .company:hover {
-      transform: translate(-50%, -50%) scale(1.2);
+      transform: translate(-50%, -50%) scale(1.15);
       z-index: 10;
     }
 
     .company img {
       max-width: 100px;
-      max-height: 52px;
+      max-height: 50px;
       border-radius: 10px;
       background: white;
       border: 2px solid #e0e0e0;
       object-fit: contain;
       padding: 6px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
       display: block;
     }
 
@@ -128,52 +158,66 @@
 <body>
 
   <h1>AI Safety Market Map</h1>
-  <br>
-  <br>
 
-
-  <div class="map-container">
-    <span class="axis-label top">Governance, Compliance, Insurance</span>
-    <span class="axis-label bottom">Testing, Red-Teaming, Security</span>
-    <span class="axis-label left">Pre-Deployment</span>
-    <span class="axis-label right">Post-Deployment</span>
-
-    <div class="map" id="map">
-      <div class="grid"></div>
-      <div class="axes">
-        <div class="h-line"></div>
-        <div class="v-line"></div>
-      </div>
+  <div class="map-wrapper">
+    <div class="x-axis">
+      <span>← Pre-Deployment</span>
+      <span>Post-Deployment →</span>
     </div>
+
+    <div class="map" id="map"></div>
   </div>
 
   <script src="companies.js"></script>
   <script>
-    // Companies are loaded from companies.js
-    // To add/remove/move companies, edit companies.js
+    const CATEGORIES = [
+      { key: "insurance",        label: "Insurance" },
+      { key: "monitoring",       label: "Monitoring" },
+      { key: "red-teaming",      label: "Red-Teaming" },
+      { key: "trust-and-safety", label: "AI-Powered Trust & Safety" },
+    ];
+
     const map = document.getElementById('map');
-    companies.forEach(c => {
-      const a = document.createElement('a');
-      a.className = 'company';
-      a.href = c.url;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      a.style.left = (c.x / 2 + 50) + '%';
-      a.style.top = (50 - c.y / 2) + '%';
 
-      const fallback = `data:image/svg+xml,${encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-          <rect width="48" height="48" rx="8" fill="#e0e0e0"/>
-          <text x="24" y="30" text-anchor="middle" font-size="16" fill="#888">${c.name[0]}</text>
-        </svg>`
-      )}`;
+    CATEGORIES.forEach(cat => {
+      const lane = document.createElement('div');
+      lane.className = `lane ${cat.key}`;
 
-      a.innerHTML = `
-        <span class="tooltip">${c.name}</span>
-        <img src="${c.logo}" alt="${c.name}"
-             onerror="this.onerror=null;this.src='${fallback}'">
-      `;
-      map.appendChild(a);
+      const label = document.createElement('div');
+      label.className = 'lane-label';
+      label.textContent = cat.label;
+
+      const content = document.createElement('div');
+      content.className = 'lane-content';
+
+      companies
+        .filter(c => c.category === cat.key)
+        .forEach(c => {
+          const a = document.createElement('a');
+          a.className = 'company';
+          a.href = c.url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.style.left = c.x + '%';
+
+          const fallback = `data:image/svg+xml,${encodeURIComponent(
+            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+              <rect width="48" height="48" rx="8" fill="#e0e0e0"/>
+              <text x="24" y="30" text-anchor="middle" font-size="16" fill="#888">${c.name[0]}</text>
+            </svg>`
+          )}`;
+
+          a.innerHTML = `
+            <span class="tooltip">${c.name}</span>
+            <img src="${c.logo}" alt="${c.name}"
+                 onerror="this.onerror=null;this.src='${fallback}'">
+          `;
+          content.appendChild(a);
+        });
+
+      lane.appendChild(label);
+      lane.appendChild(content);
+      map.appendChild(lane);
     });
   </script>
 

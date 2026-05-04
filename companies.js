@@ -1,68 +1,82 @@
 // To add/remove/move companies, edit this list.
-// x: -50 = Pre-Deployment, 0 = center, 50 = Post-Deployment
-// y: -50 = Testing/Red-Teaming/Security, 0 = center, 50 = Governance/Compliance/Insurance
+// category: "insurance" | "monitoring" | "red-teaming"
+// x: 0 = Pre-Deployment (far left), 100 = Post-Deployment (far right)
 const companies = [
   {
     "name": "AIUC",
     "logo": "logos/aiuc.png",
     "url": "https://aiuc.com/",
-    "x": -80,
-    "y": 60
+    "category": "insurance",
+    "x": 15
   },
   {
     "name": "Exona",
     "logo": "logos/exona.png",
     "url": "https://exonalab.com/",
-    "x": 0,
-    "y": 65
-  },
-  {
-    "name": "Haize",
-    "logo": "logos/haize.png",
-    "url": "https://www.haizelabs.com/",
-    "x": -80,
-    "y": -60
-  },
-  {
-    "name": "Credo",
-    "logo": "logos/credo.png",
-    "url": "https://www.credo.ai/",
-    "x": -20,
-    "y": 20
-  },
-  {
-    "name": "Eticas",
-    "logo": "logos/eticas.png",
-    "url": "https://www.eticas.ai/",
-    "x": -80,
-    "y": 0
+    "category": "insurance",
+    "x": 40
   },
   {
     "name": "Testudo",
     "logo": "logos/testudo.png",
     "url": "https://www.testudo.co/",
-    "x": 65,
-    "y": 65
+    "category": "insurance",
+    "x": 80
+  },
+  {
+    "name": "Eticas",
+    "logo": "logos/eticas.png",
+    "url": "https://www.eticas.ai/",
+    "category": "monitoring",
+    "x": 30
+  },
+  {
+    "name": "Credo",
+    "logo": "logos/credo.png",
+    "url": "https://www.credo.ai/",
+    "category": "monitoring",
+    "x": 45
   },
   {
     "name": "Lakera",
     "logo": "logos/lakera.png",
     "url": "https://www.lakera.ai/",
-    "x": 0,
-    "y": -20
+    "category": "monitoring",
+    "x": 65
   },
   {
     "name": "Raindrop",
     "logo": "logos/raindrop.png",
     "url": "https://www.raindrop.ai/",
-    "x": 20,
-    "y": -45
+    "category": "monitoring",
+    "x": 78
+  },
+  {
+    "name": "Judgment Labs",
+    "logo": "logos/judgment_labs.png",
+    "url": "https://www.judgmentlabs.ai/",
+    "category": "monitoring",
+    "x": 85
+  },
+  {
+    "name": "Haize",
+    "logo": "logos/haize.png",
+    "url": "https://www.haizelabs.com/",
+    "category": "red-teaming",
+    "x": 20
   },
   {
     "name": "0labs",
     "logo": "logos/0labs.png",
     "url": "https://www.0labs.ai/",
-    "x": -70,
-    "y": -60
+    "category": "red-teaming",
+    "x": 75
+  },
+  {
+    "name": "Cove",
+    "logo": "logos/cove.png",
+    "url": "https://getcove.com/",
+    "category": "trust-and-safety",
+    "x": 50
   }
 ];
